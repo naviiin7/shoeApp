@@ -1,3 +1,4 @@
+// src/app/core/services/product.service.ts
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 
@@ -30,7 +31,6 @@ export class ProductService {
   ];
 
   private products: Product[] = [
-    // your exact seed list (unchanged)
     {
       id: 1,
       name: 'Trail Runner XT - Black',
@@ -131,10 +131,7 @@ export class ProductService {
     );
   }
 
-  // ======================================================
-  // ✔ ADD IMAGE UPLOAD SUPPORT (base64)
-  // ======================================================
-
+  // Convert a File to base64 data URL
   fileToBase64(file: File): Observable<string> {
     return new Observable<string>(subscriber => {
       const reader = new FileReader();
@@ -146,10 +143,6 @@ export class ProductService {
       reader.readAsDataURL(file);
     });
   }
-
-  // ======================================================
-  // ✔ CRUD for Admin dashboard
-  // ======================================================
 
   addProduct(product: Product): Observable<Product> {
     const nextId = this.products.length

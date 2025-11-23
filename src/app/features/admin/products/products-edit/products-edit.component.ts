@@ -1,5 +1,4 @@
 // src/app/features/admin/products/products-edit/products-edit.component.ts
-
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -11,8 +10,7 @@ import { first } from 'rxjs/operators';
 
 @Component({
   selector: 'app-products-edit',
-  templateUrl: './products-edit.component.html',
-  styleUrls: ['./products-edit.component.scss']
+  templateUrl: './products-edit.component.html'
 })
 export class ProductsEditComponent implements OnInit {
 
@@ -42,6 +40,8 @@ export class ProductsEditComponent implements OnInit {
       .subscribe(p => {
         if (p) {
           this.product = { ...p };
+        } else {
+          this.router.navigate(['/admin/products']);
         }
       });
   }

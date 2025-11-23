@@ -1,3 +1,4 @@
+// src/app/features/admin/products/products-create/products-create.component.ts
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { AppState } from 'src/app/state/store/app.state';
@@ -40,6 +41,16 @@ export class ProductsCreateComponent {
     });
   }
 
+  onSizesInput(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (!input) return;
+
+    this.product.sizes = input.value
+      .split(',')
+      .map(s => Number(s.trim()))
+      .filter(n => !isNaN(n));
+  }
+
   save() {
     if (!this.product.name || !this.product.brand) {
       alert('Name and Brand are required');
@@ -53,15 +64,4 @@ export class ProductsCreateComponent {
   cancel() {
     this.router.navigate(['/admin/products']);
   }
-  
-  onSizesInput(event: Event) {
-    const target = event.target as HTMLInputElement;
-    if (!target) return;
-  
-    this.product.sizes = target.value
-      .split(',')
-      .map(s => Number(s.trim()))
-      .filter(n => !isNaN(n));
-  }
-  
 }

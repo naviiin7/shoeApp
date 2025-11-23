@@ -1,5 +1,4 @@
 // src/app/state/store/products/product.selectors.ts
-
 import { createSelector, createFeatureSelector } from '@ngrx/store';
 import { ProductsState } from './product.models';
 import { Product } from 'src/app/core/services/product.service';
@@ -14,16 +13,16 @@ export const selectAllProducts = createSelector(
   (state) => state.products
 );
 
-// Loading
+// Loading (optional - preserve if reducer has loading field)
 export const selectProductsLoading = createSelector(
   selectProductsState,
-  (state) => state.loading
+  (state) => (state as any).loading
 );
 
-// Error
+// Error (optional)
 export const selectProductsError = createSelector(
   selectProductsState,
-  (state) => state.error
+  (state) => (state as any).error
 );
 
 // By category

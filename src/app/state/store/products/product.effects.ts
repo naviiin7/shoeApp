@@ -1,8 +1,9 @@
+// src/app/state/store/products/product.effects.ts
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import * as ProductActions from './product.actions';
-import { ProductService } from '../../../core/services/product.service';
-import { mergeMap, map, catchError, of } from 'rxjs';
+import { ProductService } from 'src/app/core/services/product.service';
+import { catchError, map, mergeMap, of, switchMap, exhaustMap } from 'rxjs';
 
 @Injectable()
 export class ProductEffects {
@@ -11,7 +12,7 @@ export class ProductEffects {
   loadProducts$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ProductActions.loadProducts),
-      mergeMap(() =>
+      switchMap(() =>
         this.productService.getAllProducts().pipe(
           map(products => ProductActions.loadProductsSuccess({ products })),
           catchError(error => of(ProductActions.loadProductsFailure({ error })))
@@ -23,9 +24,9 @@ export class ProductEffects {
   addProduct$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ProductActions.addProduct),
-      mergeMap(({ product }) =>
-        this.productService.addProduct(product).pipe(
-          map(p => ProductActions.addProductSuccess({ product: p })),
+      exhaustMap(action =>
+        this.productService.addProduct(action.product as any).pipe(
+          map(product => ProductActions.addProductSuccess({ product })),
           catchError(error => of(ProductActions.addProductFailure({ error })))
         )
       )
@@ -35,9 +36,9 @@ export class ProductEffects {
   updateProduct$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ProductActions.updateProduct),
-      mergeMap(({ product }) =>
-        this.productService.updateProduct(product).pipe(
-          map(p => ProductActions.updateProductSuccess({ product: p })),
+      exhaustMap(action =>
+        this.productService.updateProduct(action.product).pipe(
+          map(product => ProductActions.updateProductSuccess({ product })),
           catchError(error => of(ProductActions.updateProductFailure({ error })))
         )
       )
@@ -47,9 +48,9 @@ export class ProductEffects {
   deleteProduct$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ProductActions.deleteProduct),
-      mergeMap(({ id }) =>
-        this.productService.deleteProduct(id).pipe(
-          map(deletedId => ProductActions.deleteProductSuccess({ id: deletedId })),
+      mergeMap(action =>
+        this.productService.deleteProduct(action.id).pipe(
+          map(id => ProductActions.deleteProductSuccess({ id })),
           catchError(error => of(ProductActions.deleteProductFailure({ error })))
         )
       )
