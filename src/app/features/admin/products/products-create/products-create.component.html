@@ -1,0 +1,55 @@
+<div class="card product-form">
+  <h2>Add Product</h2>
+
+  <label>
+    Name
+    <input [(ngModel)]="product.name" />
+  </label>
+
+  <label>
+    Brand
+    <input [(ngModel)]="product.brand" />
+  </label>
+
+  <label>
+    Category
+    <input [(ngModel)]="product.category" />
+  </label>
+
+  <label>
+    Price
+    <input type="number" [(ngModel)]="product.price" />
+  </label>
+
+  <label>
+    In Stock
+    <input type="checkbox" [(ngModel)]="product.inStock" />
+  </label>
+
+  <label>
+    Sizes (comma separated)
+    <input
+  [value]="product.sizes?.join(',')"
+  (input)="onSizesInput($event)"
+/>
+  </label>
+
+  <label>
+    Image
+    <input type="file" accept="image/*" (change)="onFileChange($event)" />
+  </label>
+
+  <div *ngIf="imagePreview" class="image-preview">
+    <img [src]="imagePreview" style="max-width:200px; max-height:200px;" />
+  </div>
+
+  <label>
+    Description
+    <textarea [(ngModel)]="product.description"></textarea>
+  </label>
+
+  <div class="actions">
+    <button (click)="save()">Save</button>
+    <button class="danger" (click)="cancel()">Cancel</button>
+  </div>
+</div>

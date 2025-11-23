@@ -1,0 +1,49 @@
+<div class="product-form">
+  <h2>Edit Product</h2>
+
+  <form (ngSubmit)="saveProduct()" #form="ngForm">
+
+    <label>Name</label>
+    <input type="text" [(ngModel)]="product.name" name="name" required />
+
+    <label>Brand</label>
+    <input type="text" [(ngModel)]="product.brand" name="brand" required />
+
+    <label>Category</label>
+    <input type="text" [(ngModel)]="product.category" name="category" required />
+
+    <label>Price</label>
+    <input type="number" [(ngModel)]="product.price" name="price" required />
+
+    <label>Sizes (comma separated)</label>
+    <input
+      type="text"
+      name="sizes"
+      [value]="product.sizes.join(', ')"
+      (input)="onSizesInput($event)"
+    />
+
+    <label>In Stock</label>
+    <input
+      type="checkbox"
+      [(ngModel)]="product.inStock"
+      name="inStock"
+    />
+
+    <label>Description</label>
+    <textarea [(ngModel)]="product.description" name="description" rows="3"></textarea>
+
+    <label>Image</label>
+    <input type="file" (change)="onImageSelected($event)" />
+
+    <img
+      *ngIf="product.image"
+      [src]="product.image"
+      class="preview"
+      style="max-width: 200px; margin-top: 10px;"
+    />
+
+    <button type="submit">Update Product</button>
+
+  </form>
+</div>

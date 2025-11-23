@@ -11,7 +11,11 @@ import { AppComponent } from './app.component';
 import { SharedModule } from './shared/shared.module';
 import { MainLayoutModule } from './layouts/main-layout/main-layout.module';
 
-// NOTE: ProductsModule removed from eager imports (it is lazy-loaded via AppRoutingModule)
+import { StoreModule } from '@ngrx/store';
+import { EffectsModule } from '@ngrx/effects';
+import { StoreDevtoolsModule } from '@ngrx/store-devtools';
+
+import { appReducers, appEffects } from './state/store';
 
 @NgModule({
   declarations: [
@@ -24,8 +28,13 @@ import { MainLayoutModule } from './layouts/main-layout/main-layout.module';
     AppRoutingModule,
     BrowserAnimationsModule,
     SharedModule,
-    MainLayoutModule
-    // DON'T import ProductsModule here when you lazy-load it elsewhere
+    MainLayoutModule,
+    StoreModule.forRoot(appReducers),
+    EffectsModule.forRoot(appEffects),
+    StoreDevtoolsModule.instrument({
+      maxAge: 25,
+      logOnly: false
+    })
   ],
   providers: [],
   bootstrap: [AppComponent],

@@ -1,0 +1,44 @@
+.sidebar {
+    width: 230px;
+    background: linear-gradient(180deg, #0b0e12, #080b0f);
+    border-right: 1px solid rgba(255,255,255,0.04);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #b026ff, #00e5ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .menu {
+    list-style: none;
+    padding: 0;
+  
+    li {
+      padding: 12px 14px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #cdd6e0;
+      transition: 0.2s ease;
+  
+      &:hover {
+        background: rgba(255,255,255,0.04);
+        color: #00e5ff;
+        transform: translateX(4px);
+      }
+  
+      &.active {
+        background: linear-gradient(135deg, rgba(176,38,255,0.25), rgba(0,229,255,0.25));
+        color: #fff;
+        font-weight: 700;
+      }
+    }
+  }
+  

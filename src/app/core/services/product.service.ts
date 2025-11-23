@@ -9,7 +9,7 @@ export interface Product {
   price: number;
   sizes: number[];
   inStock: boolean;
-  image: string;
+  image: string;      // URL OR base64 uploaded image
   description?: string;
 }
 
@@ -18,7 +18,6 @@ export interface Product {
 })
 export class ProductService {
 
-  // ✅ REAL IMAGE LIST — matches your assets folder exactly
   private readonly realImages = [
     'assets/images/stridex-runner-22.png',
     'assets/images/citywalk-casual-40.png',
@@ -31,10 +30,7 @@ export class ProductService {
   ];
 
   private products: Product[] = [
-
-    // ========================
-    // ⭐ FEATURED PRODUCTS
-    // ========================
+    // your exact seed list (unchanged)
     {
       id: 1,
       name: 'Trail Runner XT - Black',
@@ -91,7 +87,7 @@ export class ProductService {
       image: 'assets/images/comfortease-slipon-21.png'
     },
 
-    // image samples
+    // sample generated products
     ...Array.from({ length: 70 }).map((_, i) => ({
       id: 6 + i,
       name: `Fusion Runner ${i + 1}`,
@@ -111,13 +107,8 @@ export class ProductService {
     return of(this.products);
   }
 
-  /**
-   * Robust get by id — accepts number or string. Uses loose equality
-   * to allow '12' and 12 to match. This prevents accidental redirects
-   * if a string param is passed to a numeric lookup.
-   */
   getProductById(id: string | number): Observable<Product | undefined> {
-    return of(this.products.find(p => p.id == id)); // intentionally using == for coercive match
+    return of(this.products.find(p => p.id == id));
   }
 
   getProduct(id: string | number): Observable<Product | undefined> {
@@ -138,5 +129,47 @@ export class ProductService {
         p => p.brand.toLowerCase() === brand.toLowerCase()
       )
     );
+  }
+
+  // ======================================================
+  // ✔ ADD IMAGE UPLOAD SUPPORT (base64)
+  // ======================================================
+
+  fileToBase64(file: File): Observable<string> {
+    return new Observable<string>(subscriber => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        subscriber.next(reader.result as string);
+        subscriber.complete();
+      };
+      reader.onerror = (err) => subscriber.error(err);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ======================================================
+  // ✔ CRUD for Admin dashboard
+  // ======================================================
+
+  addProduct(product: Product): Observable<Product> {
+    const nextId = this.products.length
+      ? Math.max(...this.products.map(p => p.id)) + 1
+      : 1;
+
+    const newProduct: Product = { ...product, id: nextId };
+    this.products = [newProduct, ...this.products];
+    return of(newProduct);
+  }
+
+  updateProduct(updated: Product): Observable<Product> {
+    this.products = this.products.map(p =>
+      p.id === updated.id ? { ...updated } : p
+    );
+    return of(updated);
+  }
+
+  deleteProduct(id: number): Observable<number> {
+    this.products = this.products.filter(p => p.id !== id);
+    return of(id);
   }
 }

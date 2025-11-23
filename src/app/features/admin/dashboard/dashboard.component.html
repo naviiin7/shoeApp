@@ -1,1 +1,27 @@
-<p>dashboard works!</p>
+<div class="dashboard-grid">
+    <div class="card">
+      <h3>Products by Category</h3>
+      <ngx-charts-pie-chart
+        [view]="view"
+        [results]="(productsByCategory$ | async)"
+        [legend]="showLegend"
+        [labels]="showLabels">
+      </ngx-charts-pie-chart>
+    </div>
+  
+    <div class="card">
+      <h3>Stock Overview</h3>
+      <ngx-charts-pie-chart
+        [view]="view"
+        [results]="(stockChartData$ | async)"
+        [legend]="showLegend"
+        [labels]="showLabels">
+      </ngx-charts-pie-chart>
+    </div>
+  
+    <div class="card">
+      <h3>Users</h3>
+      <div> Total users: {{ usersCount$ | async }} </div>
+    </div>
+  </div>
+  

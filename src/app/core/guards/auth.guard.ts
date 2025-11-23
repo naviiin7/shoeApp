@@ -1,14 +1,24 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { Store } from '@ngrx/store';
+import { AppState } from 'src/app/state/store/app.state';
+import { selectIsLoggedIn } from 'src/app/state/store/auth/auth.selectors';
+import { map, take } from 'rxjs/operators';
 
 @Injectable({ providedIn: 'root' })
 export class AuthGuard implements CanActivate {
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private store: Store<AppState>, private router: Router) {}
 
-  canActivate(): boolean {
-    if (this.auth.isLoggedIn()) return true;
-    this.router.navigate(['/login']);
-    return false;
+  canActivate() {
+    return this.store.select(selectIsLoggedIn).pipe(
+      take(1),
+      map(loggedIn => {
+        if (!loggedIn) {
+          this.router.navigate(['/login']);
+          return false;
+        }
+        return true;
+      })
+    );
   }
 }

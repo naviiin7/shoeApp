@@ -1,0 +1,15 @@
+.topbar {
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.02);
+    backdrop-filter: blur(6px);
+  }
+  
+  .title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #e9eef7;
+  }
+  

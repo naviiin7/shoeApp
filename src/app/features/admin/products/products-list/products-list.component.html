@@ -1,0 +1,48 @@
+<div class="card admin-products">
+  <div class="header">
+    <h2>Products</h2>
+    <button (click)="onCreate()">Add Product</button>
+  </div>
+
+  <table class="products-table" *ngIf="(products$ | async) as products">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Brand</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td>
+        <td>
+          <img
+            *ngIf="p.image"
+            [src]="p.image"
+            alt="image"
+            style="max-width: 70px; max-height: 70px; border-radius: 6px;"
+          />
+        </td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.brand }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price | currency }}</td>
+        <td>{{ p.inStock ? 'In Stock' : 'Out' }}</td>
+        <td>
+          <button (click)="onEdit(p)">Edit</button>
+          <button class="danger" (click)="onDelete(p.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="(products$ | async)?.length === 0">
+    No products found.
+  </div>
+</div>

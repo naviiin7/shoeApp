@@ -1,34 +1,24 @@
 import { Injectable } from '@angular/core';
-import {
-  CanActivate,
-  CanLoad,
-  Route,
-  UrlSegment,
-  Router,
-  UrlTree,
-  ActivatedRouteSnapshot,
-  RouterStateSnapshot
-} from '@angular/router';
-import { Observable } from 'rxjs';
-import { AuthService } from '../services/auth.service';
+import { CanActivate, Router } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { AppState } from 'src/app/state/store/app.state';
+import { selectIsAdmin } from 'src/app/state/store/auth/auth.selectors';
+import { map, take } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class AdminGuard implements CanActivate, CanLoad {
-  constructor(private auth: AuthService, private router: Router) {}
+export class AdminGuard implements CanActivate {
+  constructor(private store: Store<AppState>, private router: Router) {}
 
-  private check(): boolean | UrlTree {
-    const isAdmin = this.auth.isAdmin ? this.auth.isAdmin() : false;
-    return isAdmin ? true : this.router.parseUrl('/');
-  }
-
-  canActivate(
-    route: ActivatedRouteSnapshot,
-    state: RouterStateSnapshot
-  ): boolean | UrlTree | Observable<boolean | UrlTree> {
-    return this.check();
-  }
-
-  canLoad(route: Route, segments: UrlSegment[]): boolean | UrlTree | Observable<boolean | UrlTree> {
-    return this.check();
+  canActivate() {
+    return this.store.select(selectIsAdmin).pipe(
+      take(1),
+      map(isAdmin => {
+        if (!isAdmin) {
+          this.router.navigate(['/login']);
+          return false;
+        }
+        return true;
+      })
+    );
   }
 }
