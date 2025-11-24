@@ -1,0 +1,115 @@
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+  
+    h2 {
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+  
+    .btn-primary {
+      background: linear-gradient(90deg, #7c3aed, #06b6d4);
+      color: white;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s ease;
+    }
+  
+    .btn-primary:hover {
+      opacity: 0.8;
+    }
+  }
+  
+  .table-wrapper {
+    overflow-x: auto;
+  }
+  
+  .products-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #e9eef5;
+    background: #0d1117;
+    border-radius: 8px;
+    overflow: hidden;
+  
+    th {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      background: #111827;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+  
+    td {
+      padding: 0.75rem 0.9rem;
+      border-top: 1px solid #1f2937;
+    }
+  
+    tr:hover {
+      background: #1a2332;
+    }
+  }
+  
+  .product-img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #1f2937;
+  }
+  
+  .badge {
+    padding: 0.35rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  
+  .in-stock {
+    background: #10b98133;
+    color: #10b981;
+  }
+  
+  .out-stock {
+    background: #ef444433;
+    color: #ef4444;
+  }
+  
+  .actions-col {
+    width: 150px;
+  }
+  
+  .btn-small {
+    padding: 0.32rem 0.65rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 6px;
+    border: none;
+    color: white;
+    transition: 0.2s ease;
+  }
+  
+  .btn-small.edit {
+    background: #3b82f6;
+  }
+  
+  .btn-small.edit:hover {
+    background: #2563eb;
+  }
+  
+  .btn-small.delete {
+    background: #ef4444;
+  }
+  
+  .btn-small.delete:hover {
+    background: #dc2626;
+  }
+  

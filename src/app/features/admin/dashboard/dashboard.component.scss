@@ -1,76 +1,28 @@
-/* src/app/features/admin/dashboard/dashboard.component.scss
-   Scoped futuristic neon admin dashboard — component-only rules
-*/
-
-/* local tokens */
-$neon-blue: #00E5FF;
-$neon-purple: #B026FF;
-$text: #e6eef2;
-$panel: #0c0f12;
-
-.admin-shell {
-  color: $text;
-  padding: 18px;
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  padding: 1rem;
+}
+.card {
+  background: linear-gradient(180deg,#071018, #0b1216);
+  border-radius: 8px;
+  padding: 1rem;
+  color: #e6eef6;
+  min-height: 280px;
 }
 
-/* top header */
-.admin-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
+/* Make SVG text visible on dark backgrounds */
+:host ::ng-deep text {
+  fill: #ffffff !important;
 }
-
-/* logo */
-.logo { display:flex; align-items:center; gap:10px; }
-.logo-pill {
-  width:40px;height:40px;border-radius:8px;
-  background: linear-gradient(135deg, rgba($neon-purple,0.1), rgba($neon-blue,0.06));
-  display:flex;align-items:center;justify-content:center;font-weight:800;color:$text;
-  box-shadow: 0 8px 28px rgba($neon-purple,0.03);
+:host ::ng-deep .legend-title, :host ::ng-deep .legend-label {
+  fill: #ffffff !important;
 }
-.brand { font-weight:700; }
-.brand-accent { color: $neon-blue; font-weight:800; }
-
-/* overview */
-.overview { display:flex; gap:20px; align-items:flex-start; margin-bottom:18px; }
-.overview-left { flex:1; }
-.overview-right { width:320px; }
-
-/* CTAs */
-.cta-row { display:flex; gap:10px; margin-top:12px; }
-.btn-primary {
-  padding:10px 14px;border-radius:10px;background:linear-gradient(135deg,$neon-blue,$neon-purple);
-  color:#03121a;font-weight:700;box-shadow:0 12px 40px rgba($neon-blue,0.06);
+.chart-wrap {
+  height: 220px;
 }
-.btn-outline {
-  padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:$text;
+.empty {
+  color: #9aa6af;
+  padding: 1rem;
 }
-
-/* spark */
-.spark-card { background:$panel;border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03); }
-.spark-title { font-weight:700;color:$text; }
-.spark-chart { margin-top:8px; }
-.spark-line-wrap { display:flex; gap:6px; align-items:end; height:40px; }
-.spark-dot {
-  width:6px; display:inline-block; background:linear-gradient(180deg,$neon-blue,$neon-purple);
-  border-radius:3px;
-  transition: transform .18s ease;
-}
-
-/* users table */
-.users-table { margin-top:10px; background:$panel;border-radius:10px;padding:8px;border:1px solid rgba(255,255,255,0.03); }
-.row { display:flex; align-items:center; gap:12px; padding:8px 6px; }
-.row.header { font-weight:700; color: rgba($text,0.8); }
-.cell { flex:1; }
-.cell.name { min-width:160px; }
-.cell.role select { background: transparent; border:1px solid rgba(255,255,255,0.04); color:$text; padding:6px; border-radius:6px; }
-.btn-sm { padding:6px 8px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.03); color:$text; }
-.btn-sm.danger { color:#ffb3b3; }
-
-/* footer */
-.admin-footer { margin-top:18px; color: rgba($text,0.6); font-size:0.85rem; }
-
-/* placeholder chart */
-.glass-chart { margin-top:18px; background:$panel; border-radius:12px; padding:18px; border:1px solid rgba(255,255,255,0.03); }
-.chart-placeholder { color: rgba($text,0.6); text-align:center; padding:30px; }

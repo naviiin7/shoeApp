@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import * as ProductActions from './product.actions';
 import { ProductService } from 'src/app/core/services/product.service';
-import { catchError, map, mergeMap, of, switchMap, exhaustMap } from 'rxjs';
+import { catchError, map, mergeMap, switchMap, exhaustMap, of } from 'rxjs';
 
 @Injectable()
 export class ProductEffects {

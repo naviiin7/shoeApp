@@ -5,20 +5,15 @@ export const selectUsersState = createFeatureSelector<UsersState>('user');
 
 export const selectAllUsers = createSelector(
   selectUsersState,
-  (state) => state.users
+  (state) => (state && Array.isArray(state.users) ? state.users : [])
 );
 
 export const selectUsersLoading = createSelector(
   selectUsersState,
-  (state) => state.loading
+  (state) => state ? (state as any).loading : false
 );
 
 export const selectUsersError = createSelector(
   selectUsersState,
-  (state) => state.error
-);
-
-export const selectAdminCount = createSelector(
-  selectAllUsers,
-  (users) => users.filter(u => (u as any).role === 'admin').length
+  (state) => state ? (state as any).error : null
 );

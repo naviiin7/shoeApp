@@ -1,11 +1,13 @@
-<!-- src/app/features/admin/products/products-list/products-list.component.html -->
-<div class="card admin-products">
-  <div class="header">
-    <h2>Products</h2>
-    <button (click)="onCreate()">Add Product</button>
-  </div>
+<div class="admin-header">
+  <h2>Products</h2>
 
-  <table class="products-table" *ngIf="(products$ | async) as products">
+  <a routerLink="/admin/products/create" class="btn-primary">
+    + Add Product
+  </a>
+</div>
+
+<div class="table-wrapper">
+  <table class="products-table" *ngIf="products$ | async as products">
     <thead>
       <tr>
         <th>ID</th>
@@ -15,35 +17,39 @@
         <th>Category</th>
         <th>Price</th>
         <th>Stock</th>
-        <th>Actions</th>
+        <th class="actions-col">Actions</th>
       </tr>
     </thead>
 
     <tbody>
       <tr *ngFor="let p of products">
         <td>{{ p.id }}</td>
+
         <td>
-          <img
-            *ngIf="p.image"
-            [src]="p.image"
-            alt="image"
-            style="max-width: 70px; max-height: 70px; border-radius: 6px;"
-          />
+          <img class="product-img" [src]="p.image" alt="image">
         </td>
+
         <td>{{ p.name }}</td>
         <td>{{ p.brand }}</td>
         <td>{{ p.category }}</td>
-        <td>{{ p.price | currency }}</td>
-        <td>{{ p.inStock ? 'In Stock' : 'Out' }}</td>
+        <td>${{ p.price }}</td>
+
         <td>
-          <button (click)="onEdit(p)">Edit</button>
-          <button class="danger" (click)="onDelete(p.id)">Delete</button>
+          <span class="badge" [ngClass]="p.inStock ? 'in-stock' : 'out-stock'">
+            {{ p.inStock ? 'In Stock' : 'Out' }}
+          </span>
+        </td>
+
+        <td>
+          <button class="btn-small edit" (click)="editProduct(p.id)">
+            Edit
+          </button>
+
+          <button class="btn-small delete" (click)="deleteProduct(p.id)">
+            Delete
+          </button>
         </td>
       </tr>
     </tbody>
   </table>
-
-  <div *ngIf="(products$ | async)?.length === 0">
-    No products found.
-  </div>
 </div>

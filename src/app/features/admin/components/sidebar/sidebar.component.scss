@@ -1,44 +1,33 @@
-.sidebar {
-    width: 230px;
-    background: linear-gradient(180deg, #0b0e12, #080b0f);
-    border-right: 1px solid rgba(255,255,255,0.04);
-    padding: 24px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-  }
-  
-  .logo {
-    font-size: 1.4rem;
-    font-weight: 800;
-    background: linear-gradient(90deg, #b026ff, #00e5ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  
-  .menu {
-    list-style: none;
-    padding: 0;
-  
-    li {
-      padding: 12px 14px;
-      margin-bottom: 6px;
-      border-radius: 8px;
-      cursor: pointer;
-      color: #cdd6e0;
-      transition: 0.2s ease;
-  
-      &:hover {
-        background: rgba(255,255,255,0.04);
-        color: #00e5ff;
-        transform: translateX(4px);
-      }
-  
-      &.active {
-        background: linear-gradient(135deg, rgba(176,38,255,0.25), rgba(0,229,255,0.25));
-        color: #fff;
-        font-weight: 700;
-      }
-    }
-  }
-  
+.admin-sidebar {
+  width: 220px;
+  padding: 1.25rem;
+  background: linear-gradient(180deg,#0b1220,#0b0f13);
+  color: #dfeef8;
+  min-height: 100vh;
+}
+.admin-sidebar .brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: #9b5cff;
+}
+.admin-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.admin-sidebar li {
+  margin: .6rem 0;
+}
+.admin-sidebar a {
+  color: #e6eef6;
+  text-decoration: none;
+  display: block;
+  padding: .6rem .8rem;
+  border-radius: 8px;
+}
+.admin-sidebar a.active,
+.admin-sidebar a:hover {
+  background: linear-gradient(90deg,#7c3aed,#06b6d4);
+  color: white;
+}

@@ -1,38 +1,40 @@
-// src/app/features/admin/admin.module.ts
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { NgxChartsModule } from '@swimlane/ngx-charts';
+
 import { AdminRoutingModule } from './admin-routing.module';
 
-// layout + sidebar
+// Layout
 import { AdminLayoutComponent } from './admin-layout/admin-layout.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
 
-// dashboard
+// Dashboard
 import { DashboardComponent } from './dashboard/dashboard.component';
 
-// PRODUCTS – fixed paths for nested component folders
+// Products
 import { ProductsListComponent } from './products/products-list/products-list.component';
 import { ProductsCreateComponent } from './products/products-create/products-create.component';
 import { ProductsEditComponent } from './products/products-edit/products-edit.component';
+
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 @NgModule({
   declarations: [
     AdminLayoutComponent,
     SidebarComponent,
     DashboardComponent,
+
     ProductsListComponent,
     ProductsCreateComponent,
-    ProductsEditComponent
+    ProductsEditComponent,
   ],
   imports: [
     CommonModule,
-    FormsModule,       // <--- required for ngModel usage in admin forms
+    FormsModule,
     RouterModule,
-    NgxChartsModule,   // <--- provides ngx-charts components used in Dashboard
-    AdminRoutingModule
-  ]
+    AdminRoutingModule,
+    NgxChartsModule,
+  ],
 })
-export class AdminModule {}
+export class AdminModule { }
