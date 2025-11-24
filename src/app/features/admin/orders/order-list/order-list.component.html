@@ -1,0 +1,31 @@
+<div class="admin-header">
+  <h2>Orders</h2>
+</div>
+
+<div class="table-wrapper">
+  <ng-container *ngIf="orders$ | async as orders; else noOrders">
+    <table class="products-table" *ngIf="orders.length > 0; else noOrders">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orders">
+          <td>{{ o.id }}</td>
+          <td>{{ o.userId }}</td>
+          <td>{{ o.total | currency }}</td>
+          <td>{{ o.status }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </ng-container>
+
+  <ng-template #noOrders>
+    <div class="empty">No orders found.</div>
+  </ng-template>
+</div>
+git status --porcelain

@@ -5,18 +5,19 @@
   padding: 1rem;
 }
 .card {
-  background: linear-gradient(180deg,#071018, #0b1216);
+  background: linear-gradient(180deg, #071018, #0b1216);
   border-radius: 8px;
   padding: 1rem;
   color: #e6eef6;
-  min-height: 280px;
+  min-height: 220px;
 }
 
-/* Make SVG text visible on dark backgrounds */
+/* Make SVG text visible on dark backgrounds (ngx-charts) */
 :host ::ng-deep text {
   fill: #ffffff !important;
 }
-:host ::ng-deep .legend-title, :host ::ng-deep .legend-label {
+:host ::ng-deep .legend-title,
+:host ::ng-deep .legend-label {
   fill: #ffffff !important;
 }
 .chart-wrap {

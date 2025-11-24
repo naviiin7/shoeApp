@@ -1,0 +1,36 @@
+<div class="admin-header">
+  <h2>Users</h2>
+  <div class="header-actions">
+    <button class="btn-primary" (click)="refresh()">Refresh</button>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table class="admin-table" *ngIf="users$ | async as users">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th class="actions-col">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ u.name || '-' }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.role || 'user' }}</td>
+        <td class="actions-col">
+          <button class="btn-small edit" (click)="promoteToAdmin(u)">
+            {{ u.role === 'admin' ? 'Demote' : 'Promote' }}
+          </button>
+          <button class="btn-small delete" (click)="deleteUser(u)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="(users$ | async)?.length === 0" class="empty">No users found.</div>
+</div>

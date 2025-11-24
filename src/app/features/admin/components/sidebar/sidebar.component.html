@@ -1,9 +1,25 @@
-<nav class="admin-sidebar">
+<nav class="admin-sidebar" aria-label="Admin navigation">
   <div class="brand">SV Admin</div>
   <ul>
-    <li><a routerLink="/admin" routerLinkActive="active">Dashboard</a></li>
-    <li><a routerLink="/admin/products" routerLinkActive="active">Products</a></li>
-    <li><a routerLink="/admin/users" routerLinkActive="active">Users</a></li>
-    <li><a routerLink="/admin/orders" routerLinkActive="active">Orders</a></li>
+    <li>
+      <a
+        routerLink="/admin"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        >Dashboard</a
+      >
+    </li>
+
+    <li>
+      <a routerLink="/admin/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Products</a>
+    </li>
+
+    <li>
+      <a routerLink="/admin/users" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Users</a>
+    </li>
+
+    <li>
+      <a routerLink="/admin/orders" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Orders</a>
+    </li>
   </ul>
 </nav>

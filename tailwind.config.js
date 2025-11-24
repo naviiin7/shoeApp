@@ -1,5 +1,5 @@
 module.exports = {
-  content: ['./src/**/*.{html,ts}'],
+  content: ['./src/**/*.{html,ts,scss,css}'], // added scss, css
   theme: {
     extend: {
       fontFamily: {
@@ -25,3 +25,5 @@ module.exports = {
     require('@tailwindcss/typography')
   ]
 };
+
+

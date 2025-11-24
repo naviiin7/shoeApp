@@ -1,13 +1,14 @@
 // src/app/state/store/index.ts
-// central export for reducers/effects/state
 import { ProductEffects } from './products/product.effects';
+import { AuthEffects } from './auth/auth.effects';   // <-- added
 
 // Export reducers from app.reducer
 export * from './app.reducer';
 
 // Export effects array for easy registration
 export const appEffects = [
-  ProductEffects
+  ProductEffects,
+  AuthEffects   // <-- included here
 ];
 
 // Optionally export other things used elsewhere

@@ -1,7 +1,10 @@
+// src/app/state/store/user/user.models.ts
+
 export interface User {
-  id: number;
-  name: string;
+  id: string;
+  name?: string;
   email: string;
+  role?: 'admin' | 'user';
 }
 
 export interface UsersState {

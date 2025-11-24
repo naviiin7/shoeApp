@@ -1,33 +1,53 @@
 .admin-sidebar {
   width: 220px;
   padding: 1.25rem;
-  background: linear-gradient(180deg,#0b1220,#0b0f13);
+  background: linear-gradient(180deg, #0b1220, #0b0f13);
   color: #dfeef8;
   min-height: 100vh;
+  box-shadow: inset 6px 0 14px rgba(6, 8, 12, 0.6);
 }
+
 .admin-sidebar .brand {
   font-weight: 700;
   font-size: 1.25rem;
   margin-bottom: 1rem;
   color: #9b5cff;
 }
+
 .admin-sidebar ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
+
 .admin-sidebar li {
-  margin: .6rem 0;
+  margin: 0.6rem 0;
 }
+
+/* make anchors full-width and stable to avoid layout jump */
 .admin-sidebar a {
   color: #e6eef6;
   text-decoration: none;
   display: block;
-  padding: .6rem .8rem;
+  padding: 0.7rem 0.9rem;
   border-radius: 8px;
+  transition: background 0.16s ease, transform 0.12s ease;
+  outline: none;
 }
-.admin-sidebar a.active,
-.admin-sidebar a:hover {
-  background: linear-gradient(90deg,#7c3aed,#06b6d4);
-  color: white;
+
+.admin-sidebar a:focus {
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+/* active state kept stable (no transform) */
+.admin-sidebar a.active {
+  background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(6, 182, 212, 0.08);
+}
+
+/* hover on non-active items */
+.admin-sidebar a:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.02);
+  transform: translateX(4px);
 }

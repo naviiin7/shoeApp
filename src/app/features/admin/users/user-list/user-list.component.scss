@@ -1,0 +1,65 @@
+:host { display: block; padding: 24px 0; color: #e6eef6; }
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+
+  h2 { color: #f4f8ff; margin: 0; font-size: 1.5rem; }
+  .header-actions { button { margin-left: 12px; } }
+}
+
+.table-wrapper { overflow-x: auto; }
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  background: transparent;
+  color: #e9eef5;
+
+  thead th {
+    background: #0f1724;
+    padding: 12px 14px;
+    color: #cbd5e1;
+    font-weight: 600;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  tbody td {
+    padding: 12px 14px;
+    border-top: 1px solid rgba(255,255,255,0.02);
+    color: #dbe9f2;
+    vertical-align: middle;
+  }
+
+  tr:hover {
+    background: rgba(255,255,255,0.02);
+    transform: translateY(-1px);
+  }
+}
+
+.actions-col { width: 220px; text-align: right; }
+
+.btn-small {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  margin-left: 8px;
+  min-width: 72px;
+}
+
+.btn-small.edit { background: linear-gradient(90deg, #7c3aed, #06b6d4); }
+.btn-small.delete { background: linear-gradient(90deg, #ef4444, #ef7560); }
+.btn-primary {
+  background: linear-gradient(90deg, #7c3aed, #06b6d4);
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+.empty { color: #9aa6af; padding: 10px 0; }
